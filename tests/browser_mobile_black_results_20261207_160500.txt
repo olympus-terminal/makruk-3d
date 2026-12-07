@@ -1,0 +1,4 @@
+PASS computer opened as White, Black to move: rnsmksnr/8/pppppppp/8/5P2/PPPPP1PP/8/RNSKMSNR b - - 0 1
+PASS camera is on Black's side (a8 is nearer the viewer than a1)
+console errors: none
+ALL CHECKS PASSED

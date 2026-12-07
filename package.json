@@ -1,0 +1,11 @@
+{
+  "name": "makruk-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learn Makruk (Thai chess) in 3D: drag-and-drop pieces, guided lessons, play the computer.",
+  "scripts": {
+    "build": "./build_site_20261207_160500.sh",
+    "test:rules": "node tests/perft_vs_fairy_20261207_160500.mjs && node tests/lessons_check_20261207_160500.mjs"
+  },
+  "devDependencies": { "esbuild": "*", "three": "0.170.0", "playwright": "*" }
+}

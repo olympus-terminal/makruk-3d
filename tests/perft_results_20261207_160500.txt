@@ -1,0 +1,10 @@
+OK   depth 4  engine=273026  fairy=273026  start  [rnsmksnr/8/pppppppp/8/8/PPPPPPPP/8/RNSKMSNR w - - 0 1]
+OK   depth 3  engine=16019  fairy=16019  midgame  [r1sm1s1r/1n2k1n1/ppp1pppp/3p4/4P3/PPPP1PPP/1N3N2/R1SKMS1R w - - 0 1]
+OK   depth 4  engine=7467  fairy=7467  promo white (b5, c5 pawns, Black Rua)  [3k4/8/8/1PP5/8/8/8/r2K4 w - - 0 1]
+OK   depth 4  engine=738  fairy=738  promo black  [4k3/8/8/8/8/1p1p4/8/3K4 b - - 0 1]
+OK   depth 4  engine=1674  fairy=1674  check evasions  [4k3/8/8/8/8/8/4r3/4K3 w - - 0 1]
+OK   depth 4  engine=10959  fairy=10959  Khon forward, both sides  [4k3/8/3s4/8/8/3S4/8/4K3 w - - 0 1]
+OK   depth 4  engine=24812  fairy=24812  Ma and Met  [4k3/2n5/8/3M4/8/2N5/8/4K3 b - - 0 1]
+OK   depth 4  engine=16760  fairy=16760  two Rua endgame  [4k3/8/8/8/8/8/8/R3K2R w - - 0 1]
+OK   depth 5  engine=7922  fairy=7922  bare Khuns  [4k3/8/8/8/8/8/8/4K3 w - - 0 1]
+ALL MATCH

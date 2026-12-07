@@ -1,0 +1,19 @@
+OK   intro#1 none
+OK   khun#1 reach e4 solvable in 3 move(s)  [free]
+OK   khun#2 reach c5 solvable in 1 move(s)  [real]
+OK   rua#1 reach f6 solvable in 2 move(s)  [free]
+OK   rua#2 capture g4 solvable in 2 move(s)  [free]
+OK   ma#1 reach e4 solvable in 2 move(s)  [free]
+OK   ma#2 capture e6 solvable in 1 move(s)  [free]
+OK   khon#1 reach e5 solvable in 2 move(s)  [free]
+OK   khon#2 capture d5 solvable in 1 move(s)  [free]
+OK   met#1 reach e6 solvable in 3 move(s)  [free]
+OK   met#2 capture f5 solvable in 2 move(s)  [free]
+OK   bia#1 reach d4 solvable in 1 move(s)  [free]
+OK   bia#2 capture e5 solvable in 1 move(s)  [free]
+OK   promo#1 promote  solvable in 3 move(s)  [free]
+OK   check#1 in check with 5 legal replies
+OK   mate#1 mate-in-1 moves: Ra8
+OK   mate#2 mate-in-1 moves: Rh8
+OK   mate#3 mate-in-1 moves: Nf7
+ALL LESSON CHALLENGES VERIFIED

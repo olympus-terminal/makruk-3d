@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makruk 3D · Learn Thai Chess</title>
+<meta name="description" content="Learn Makruk (Thai chess) in 3D. Drag and drop every piece, follow guided lessons, and play the computer.">
+<style>
+:root{
+  --bg:#0c1413; --panel:rgba(14,22,21,.92); --line:rgba(255,255,255,.09); --text:#e8eeeb; --muted:#9db0aa;
+  --gold:#e3b95f; --teal:#53d6b4; --red:#ff6b6b; --blue:#74c7ff;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Thai",sans-serif;overflow:hidden}
+#app{display:grid;grid-template-columns:380px 1fr;height:100%}
+#side{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line);z-index:5}
+#stage{position:relative;min-width:0;min-height:0;background:radial-gradient(120% 90% at 50% 40%,#1d2b29 0,#0b1110 80%)}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+header{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand h1{margin:0;font-size:24px;letter-spacing:.3px;font-weight:700}
+.brand span{color:var(--gold);font-size:18px}
+.tabs{display:flex;gap:6px;margin-top:12px;background:rgba(255,255,255,.05);padding:4px;border-radius:12px}
+.tabs button{flex:1;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--gold);color:#241b06}
+#panel{flex:1;overflow:auto;padding:16px 18px 24px;min-height:0}
+h2{margin:0 0 6px;font-size:19px}
+h3{margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);font-weight:700}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+button.btn,.seg button{font:inherit;cursor:pointer}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-weight:600}
+.btn:hover:not(:disabled){background:rgba(255,255,255,.12)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--gold);color:#241b06;border-color:transparent}
+.btn.primary:hover:not(:disabled){background:#f0c978}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;background:rgba(255,255,255,.05);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:7px 6px;border-radius:8px;font-weight:600}
+.seg button.on{background:rgba(255,255,255,.14);color:var(--text)}
+label.chk{display:flex;align-items:center;gap:8px;margin:6px 0;color:var(--text)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:600 14px system-ui;cursor:pointer}
+.chip:hover{background:rgba(255,255,255,.12)} .chip.on{background:var(--gold);color:#241b06;border-color:transparent} .chip.done:not(.on){background:rgba(83,214,180,.22);border-color:rgba(83,214,180,.6);color:var(--teal)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:6px}
+.lesson{display:flex;gap:9px;align-items:center;text-align:left;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font:inherit;cursor:pointer}
+.lesson:hover{background:rgba(255,255,255,.09)}
+.lesson.on{border-color:var(--gold);background:rgba(227,185,95,.12)}
+.lesson .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:17px;flex:none}
+.lesson.done .ic{background:var(--teal);color:#05241c}
+.lesson small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.lesson b{font-size:13.5px;line-height:1.2}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:12px 0}
+.card.goal{border-color:rgba(116,199,255,.45);background:rgba(116,199,255,.08)}
+.card.ok{border-color:rgba(83,214,180,.6);background:rgba(83,214,180,.1)}
+.dots{display:flex;gap:6px;margin:8px 0}
+.dots i{width:22px;height:6px;border-radius:3px;background:rgba(255,255,255,.15)}
+.dots i.on{background:var(--gold)} .dots i.done{background:var(--teal)}
+.pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pbtn{padding:10px 6px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;cursor:pointer;text-align:center;line-height:1.2}
+.pbtn:hover{background:rgba(255,255,255,.12)}
+.pbtn b{display:block;font-size:14px} .pbtn small{color:var(--muted);font-size:12px}
+.moves{display:grid;grid-template-columns:34px 1fr 1fr;gap:2px 8px;font-variant-numeric:tabular-nums;max-height:210px;overflow:auto;font-size:14px}
+.moves span.n{color:var(--muted)}
+.moves .cur{color:var(--gold);font-weight:700}
+.big{font-size:12px;letter-spacing:.5px}
+/* stage overlays */
+.hud{position:absolute;pointer-events:none}
+#toast{top:14px;left:50%;transform:translateX(-50%);max-width:min(620px,88%);padding:10px 16px;border-radius:12px;background:rgba(10,16,15,.9);border:1px solid var(--line);font-weight:600;text-align:center;opacity:0;transition:opacity .25s}
+#toast.show{opacity:1} #toast.bad{border-color:rgba(255,107,107,.7)} #toast.good{border-color:rgba(83,214,180,.8)} #toast.info{border-color:rgba(116,199,255,.6)}
+#info{left:14px;bottom:14px;width:min(330px,70%);padding:12px 14px;border-radius:var(--radius);background:rgba(10,16,15,.88);border:1px solid var(--line);opacity:0;transition:opacity .2s;pointer-events:none}
+#info.show{opacity:1}
+#info .nm{font-size:18px;font-weight:700} #info .nm span{color:var(--gold);font-weight:500;margin-left:6px}
+#info .eq{font-size:12px;color:var(--muted);margin-bottom:4px}
+#views{top:12px;right:12px;display:flex;gap:6px;pointer-events:auto}
+#views button{width:auto;padding:7px 11px;border-radius:10px;background:rgba(10,16,15,.8);border:1px solid var(--line);color:var(--text);font:600 13px system-ui;cursor:pointer}
+#views button:hover{background:rgba(40,56,52,.9)}
+#think{bottom:16px;right:16px;padding:8px 14px;border-radius:20px;background:rgba(10,16,15,.88);border:1px solid var(--line);font-weight:600;opacity:0;transition:opacity .2s}
+#think.show{opacity:1}
+#end{inset:0;display:none;place-items:center;background:rgba(5,10,9,.55);pointer-events:auto}
+#end.show{display:grid}
+#end .box{background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:22px 28px;text-align:center;max-width:420px}
+#end h2{font-size:28px;margin-bottom:6px;color:var(--gold)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);z-index:10;transition:opacity .5s}
+#loading.gone{opacity:0;pointer-events:none}
+#nogl{display:none;padding:30px;text-align:center}
+kbd{background:rgba(255,255,255,.12);border-radius:5px;padding:1px 6px;font-size:12px}
+@media (max-width:860px){
+  #app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  #side{order:2;border-right:0;border-top:1px solid var(--line);max-height:46vh}
+  header{padding:8px 12px 6px} .brand h1{font-size:18px} .tabs{margin-top:6px}
+  #panel{padding:10px 12px 14px}
+  #info{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header>
+      <div class="brand"><h1>Makruk 3D</h1><span>หมากรุก</span></div>
+      <div class="tabs"><button id="tabLearn" class="on">Learn</button><button id="tabPlay">Play</button></div>
+    </header>
+    <div id="panel"></div>
+  </aside>
+  <main id="stage">
+    <div id="loading"><div class="muted">Setting up the board…</div></div>
+    <div id="nogl"><h2>3D is not available</h2><p class="muted">This page needs WebGL. Try a recent version of Chrome, Edge, Firefox or Safari.</p></div>
+    <div class="hud" id="toast"></div>
+    <div class="hud" id="info"></div>
+    <div class="hud" id="views">
+      <button data-view="white" title="View from White">White</button>
+      <button data-view="black" title="View from Black">Black</button>
+      <button data-view="top" title="View from above">Top</button>
+      <button id="btnSound" title="Sound on/off">Sound</button>
+    </div>
+    <div class="hud" id="think">Thinking…</div>
+    <div class="hud" id="end"><div class="box"><h2 id="endTitle"></h2><p id="endText" class="muted"></p><div class="row" style="justify-content:center"><button class="btn primary" id="endNew">New game</button><button class="btn" id="endClose">Look at the board</button></div></div></div>
+  </main>
+</div>
+<script src="dist/makruk_bundle_20261207_161513.js"></script>
+</body>
+</html>

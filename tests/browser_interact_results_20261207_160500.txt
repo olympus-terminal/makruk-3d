@@ -1,0 +1,18 @@
+PASS drag e3->e4 played, computer replied (turn back to White): rnsmksnr/8/pp1ppppp/2p5/4P3/PPPP1PPP/8/RNSKMSNR w - - 0 2
+PASS White Bia stands on rank 4
+PASS illegal drop (Ma b1->b4) leaves the position unchanged
+PASS explanation shown: "The Ma cannot go there. An L-shape: two squares one way, one square across. It jumps over any piece in between."
+PASS own-Bia explanation: "That square is held by your own Bia."
+PASS own-piece explanation: "That square is held by your own Ma."
+PASS click-select Ma then click d2 moved the Ma
+PASS Rua challenge 1 completed by two drags
+PASS blocked Rua explanation: "The Rua cannot jump over pieces: something is in the way."
+PASS Rua challenge 2 completed (went around the blocker)
+PASS Khun into attacked file refused: "The Khun may not step onto a square the enemy attacks."
+PASS Khun reached c5 safely
+PASS Bia promoted to Met: 8/8/1M6/8/8/8/8/8 w - - 0 1
+PASS check lesson: blocked with the Ma
+PASS non-mating try rejected: "That is not even check. Try again."
+PASS mate puzzle 1 solved (Ra8#)
+console errors: none
+ALL BROWSER CHECKS PASSED
