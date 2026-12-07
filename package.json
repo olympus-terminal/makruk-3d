@@ -2,6 +2,7 @@
   "name": "makruk-3d",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Learn Makruk (Thai chess) in 3D: drag-and-drop pieces, guided lessons, play the computer.",
   "scripts": {
     "build": "./build_site_20261207_160500.sh",
